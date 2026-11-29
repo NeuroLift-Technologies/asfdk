@@ -60,7 +60,7 @@ This file tracks all **current and recently completed** work threads in this rep
 | **Task** | Reconcile the root README with the owner-established Solidarity Framework architecture per handoff NLT-HND-2026-001-ASFDK-README (from ChatGPT, chain 1 of 2): correct ASFDK identity, restore ASFDK-Dev/ASFDK-Deploy pathways, document the four pillars, TOI/OTOI framework integration, three integration levels, SDL/supporting components, RRTA and Sleepwalker product identity, related repos and language ports. Documentation-only scope — no source, manifest, export or dependency changes. |
 | **Scope** | `README.md`, `docs/active-threads.md`, `docs/agent-log/registrations/`, `docs/agent-log/handoffs/` |
 | **Blockers** | Human review and merge approval required (Joshua W. Dorsey, Sr.). Known discrepancies reported in the PR description (e.g. package manifests describe ASFDK as "Development Kit" while the owner-confirmed expansion is "Deployment Kit"; manifests intentionally left unchanged). |
-| **Related PR** | TBD |
+| **Related PR** | [#46](https://github.com/NeuroLift-Technologies/asfdk/pull/46) |
 | **Notes** | Handoff record: `docs/agent-log/handoffs/2026-11-29-vibe-readme-reconciliation.json`. Source-code remediation (dependency/re-export questions) escalated as separate proposed tasks — not authorized under this handoff. |
 
 ---

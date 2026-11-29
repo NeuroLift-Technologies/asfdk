@@ -75,7 +75,7 @@
       "Example verification: quickstart imports cross-checked against packages/asfdk/src/index.ts and src/asfdk/__init__.py exports (createFoundation/create_foundation, FoundationMode, InteractionType, toi namespace with safeParseToi/safe_parse_toi)"
     ],
     "tests_passing": true,
-    "pr_url": null,
+    "pr_url": "https://github.com/NeuroLift-Technologies/asfdk/pull/46",
     "commit_shas": []
   }
 }
