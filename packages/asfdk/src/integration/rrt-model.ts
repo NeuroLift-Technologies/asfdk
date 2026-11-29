@@ -64,7 +64,7 @@ export type RRTModelReview = 'approve' | 'reject' | { revise: RRTRevisionFocus }
 export type RRTModelStepResult<T> =
   | { status: 'approved'; value: T }
   | { status: 'blocked'; precheck: RRTPrecheckResult }
-  | { status: 'withheld'; reason: 'stale-precheck' | 'in-progress' | 'model-error' | 'review-rejected' };
+  | { status: 'withheld'; reason: 'stale-precheck' | 'in-progress' | 'model-error' | 'review-rejected' | 'review-unavailable' };
 
 type ContinuityFacts = Pick<TurnInput, 'model' | 'version' | 'tone' | 'gapSeconds'> & {
   handoff?: boolean;
@@ -128,6 +128,7 @@ export function createRrtModelSession<CoachingTurn = undefined>({
   let generation = 0;
   let modelPending = false;
   let disabled = false;
+  let coachingUnavailable = false;
   const stale = Object.freeze({ status: 'withheld', reason: 'stale-precheck' } as const);
 
   function setCurrent(result: RRTPrecheckResult): RRTPrecheckResult {
@@ -136,8 +137,14 @@ export function createRrtModelSession<CoachingTurn = undefined>({
   }
 
   function routeToHost(result: Extract<RRTPrecheckResult, { status: 'human-routing' | 'reconsent' }>): RRTPrecheckResult {
-    coach.suspend();
-    return setCurrent(result);
+    const blockingPrecheck = setCurrent(result);
+    try {
+      coach.suspend();
+    } catch {
+      // The host route still applies. A failed suspension leaves prior consent state uncertain.
+      coachingUnavailable = true;
+    }
+    return blockingPrecheck;
   }
 
   function coachingResult(routing: RRTRouting, decision: CoachDecision): RRTPrecheckResult {
@@ -167,7 +174,11 @@ export function createRrtModelSession<CoachingTurn = undefined>({
     current = undefined;
     if (!disabled) {
       disabled = true;
-      coach.disable();
+      try {
+        coach.disable();
+      } catch {
+        // Opt-out already took effect. This session will never use the coach again.
+      }
     }
   }
 
@@ -204,6 +215,7 @@ export function createRrtModelSession<CoachingTurn = undefined>({
     if (routing.mode === 'sleepwalker_reconsent' || routing.constraints.includes('reaffirm_consent')) {
       return routeToHost({ status: 'reconsent', routing });
     }
+    if (coachingUnavailable) return setCurrent({ status: 'withheld', reason: 'coaching-unavailable' });
 
     try {
       return coachingResult(routing, coach.observe({
@@ -218,6 +230,7 @@ export function createRrtModelSession<CoachingTurn = undefined>({
   function chooseSupport(precheck: RRTPrecheckResult, choice: RRTSupportChoice): RRTPrecheckResult {
     if (current !== precheck) return stale;
     const pending = precheck.status === 'awaiting-consent' && precheck.choices.includes(choice);
+    // An ordinary model-ready turn has no active support to dismiss.
     const endingSupport = choice === 'dismiss' && (precheck.status === 'silent'
       || (precheck.status === 'model-ready' && precheck.guidance !== undefined));
     if ((pending || endingSupport) && CHOICES.includes(choice) && precheck.routing) {
@@ -238,7 +251,7 @@ export function createRrtModelSession<CoachingTurn = undefined>({
     if (current !== precheck) return stale;
     if (precheck.status !== 'model-ready') return { status: 'blocked', precheck };
     if (modelPending) return { status: 'withheld', reason: 'in-progress' };
-    if (typeof review !== 'function') return { status: 'withheld', reason: 'review-rejected' };
+    if (typeof review !== 'function') return { status: 'withheld', reason: 'review-unavailable' };
     modelPending = true;
     try {
       let context: RRTModelAttempt = Object.freeze({

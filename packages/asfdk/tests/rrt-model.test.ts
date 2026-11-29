@@ -95,6 +95,31 @@ describe('ASFDK protected model steps with SDL', () => {
     });
   });
 
+  it('retains human routing when both SDL and coach suspension fail', async () => {
+    const coach = mockCoach();
+    coach.suspend.mockImplementation(() => { throw new Error('Internal coach error'); });
+    const observeSdl = vi.fn<typeof observe>()
+      .mockRejectedValueOnce(new Error('Internal detection error'))
+      .mockResolvedValue(ordinary);
+    const session = createRrtModelSession({ coach, observeSdl });
+    const precheck = await session.beginTurn(turn);
+    expect(precheck).toEqual({ status: 'human-routing', routing: null, reason: 'detection-unavailable' });
+    const propose = vi.fn(() => 'Draft');
+    expect(await session.runModelStep(precheck, propose, () => 'approve')).toEqual({ status: 'blocked', precheck });
+    expect(propose).not.toHaveBeenCalled();
+    expect(await session.beginTurn(turn)).toEqual({ status: 'withheld', reason: 'coaching-unavailable' });
+    expect(observeSdl).toHaveBeenCalledTimes(2);
+    expect(coach.observe).not.toHaveBeenCalled();
+  });
+
+  it('retains a critical route if a coach escalation fails to suspend the coach', async () => {
+    const coach = mockCoach();
+    coach.observe.mockReturnValue({ status: 'escalation' });
+    coach.suspend.mockImplementation(() => { throw new Error('Internal coach error'); });
+    const session = createRrtModelSession({ coach, observeSdl: async () => ordinary });
+    expect(await session.beginTurn(turn)).toMatchObject({ status: 'human-routing', reason: 'critical' });
+  });
+
   it('passes only user input and approved continuity fields to SDL', async () => {
     const observeSdl = vi.fn(observe);
     const session = createRrtModelSession({ coach: mockCoach(), observeSdl });
@@ -138,6 +163,36 @@ describe('ASFDK protected model steps with SDL', () => {
     });
     expect(coach.disable).toHaveBeenCalledOnce();
     expect(observeSdl).toHaveBeenCalledOnce();
+  });
+
+  it.each(['denied turn', 'explicit opt-out'] as const)('honors %s when coach cleanup throws', async mode => {
+    const coach = mockCoach();
+    coach.disable.mockImplementation(() => { throw new Error('Internal coach error'); });
+    const observeSdl = vi.fn(async () => elevated);
+    const session = createRrtModelSession({ coach, observeSdl });
+    const earlier = session.chooseSupport(await session.beginTurn(turn), 'supportive');
+    if (mode === 'explicit opt-out') session.optOut();
+    const ready = await session.beginTurn({ ...turn, allowDetection: mode === 'explicit opt-out' });
+    expect(ready).toEqual({ status: 'model-ready', routing: null });
+    const propose = vi.fn(() => 'Draft');
+    expect(await session.runModelStep(earlier, propose, () => 'approve')).toEqual({ status: 'withheld', reason: 'stale-precheck' });
+    expect(propose).not.toHaveBeenCalled();
+    expect(await session.beginTurn(turn)).toEqual(ready);
+    expect(observeSdl).toHaveBeenCalledOnce();
+    expect(coach.observe).toHaveBeenCalledOnce();
+    expect(coach.disable).toHaveBeenCalledOnce();
+  });
+
+  it('withholds a model call when the host has no callable reviewer', async () => {
+    const coach = mockCoach();
+    coach.observe.mockReturnValue({ status: 'idle' });
+    const session = createRrtModelSession({ coach, observeSdl: async () => ordinary });
+    const ready = await session.beginTurn(turn);
+    const propose = vi.fn(() => 'Draft');
+    expect(await session.runModelStep(ready, propose, undefined as never)).toEqual({
+      status: 'withheld', reason: 'review-unavailable',
+    });
+    expect(propose).not.toHaveBeenCalled();
   });
 
   it('discards an in-flight draft after the user dismisses support', async () => {

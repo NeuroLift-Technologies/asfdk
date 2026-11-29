@@ -17,7 +17,7 @@ Build ASFDK and the Phase 4 RRTA source. ASFDK installs `@neurolift-technologies
 
 ```ts
 import { Channel, createRrtModelSession } from '@neurolift-technologies/asfdk';
-import { createPersonaModelCoach } from '@neurolift-technologies/rrt-advocate';
+import { createPersonaModelCoach } from '@neurolift-technologies/rrt-advocate'; // Requires a build of RRTA Phase 4 source.
 
 const protection = createRrtModelSession({
   coach: createPersonaModelCoach({
@@ -65,4 +65,8 @@ The optional second argument to `beginTurn` carries structured user state and fe
 
 The default SDL call runs in the ASFDK process and observes one user turn plus the allowlisted host continuity facts. It creates fresh detector instances for its reference evaluation. Disclose where the host process and model run, what is transmitted, and how the host retains and deletes data. A denied `allowDetection` or explicit `optOut()` clears support for the session. Create a fresh session after consent is granted again. The protected route stores current consent and routing state in memory. A late draft from an earlier turn is withheld.
 
-The Phase 4 interface is a prototype for host integration. Host policy owns the user-facing route for human support and detection failure, with explicit consent for any external contact. Before deployment, validate the actual agent, the approved review policy, crisis routing, consent presentation, and processing disclosures under the NLT release gate.
+If coach suspension fails, the host still receives the human-routing or reconsent result. For later coaching, create a fresh session with a fresh coach after handling the route and obtaining the required consent. Opt-out takes effect even if the coach's cleanup fails. A model step with a missing or non-callable reviewer returns `review-unavailable` before calling the model.
+
+The Phase 4 interface is a prototype for host integration. Host policy owns the user-facing route for human support and detection failure, with explicit consent for any external contact. Package publication with this API and production deployment require independent `nlt-redteam` validation and owner clearance. Validate the actual agent, review policy, crisis routing, consent presentation, and processing disclosures under the release gate. [Release escalation](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/57)
+
+Update the exact SDL version pin only after validating the replacement against the SDK's routing and consent tests.
