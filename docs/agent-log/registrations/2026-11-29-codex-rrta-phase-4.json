@@ -1,0 +1,24 @@
+{
+  "agent_registration": {
+    "agent_name": "Codex",
+    "platform": "Codex",
+    "version": "GPT-6",
+    "session_id": "codex-rrta-phase-4-2026-11-29",
+    "entry_date": "2026-11-29",
+    "entry_point": "Joshua directed Phase 4 for RRTA issue #55 with nlt-sdl included.",
+    "acknowledged_otoi": true,
+    "otoi_version": "ORG-DEV-OTOI-1.0.3",
+    "working_repo": "NeuroLift-Technologies/asfdk",
+    "working_branch": "codex/rrta-phase-4",
+    "task_summary": "Integrate SDL routing and RRTA persona coaching at the ASFDK model-call boundary.",
+    "active_thread_id": "THREAD-016",
+    "capabilities_self_reported": ["TypeScript implementation", "local verification"],
+    "known_limitations": ["Independent validation and production authorization belong to the release gate."],
+    "preferred_handoff_format": "JSON handoff and host integration guide",
+    "escalation_acknowledged": true,
+    "escalation_contact": "joshua@neurolift.tech",
+    "solidarity_framework_acknowledged": true,
+    "commit_format_acknowledged": true,
+    "handoff_required_acknowledged": true
+  }
+}

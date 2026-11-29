@@ -25,6 +25,20 @@ export { FoundationMode, InteractionType, Channel } from './types.js';
 export type { FoundationConfig, FoundationResponse, UserInteraction, HealthCheckResult } from './types.js';
 export { NeuroLiftFoundation } from './foundation.js';
 export { createFoundation } from './create-foundation.js';
+export {
+  createRrtModelSession,
+  type RRTModelAttempt,
+  type RRTModelCoach,
+  type RRTModelGuidance,
+  type RRTModelReview,
+  type RRTModelSessionOptions,
+  type RRTModelStepResult,
+  type RRTPrecheckResult,
+  type RRTRouting,
+  type RRTRevisionFocus,
+  type RRTSupportChoice,
+  type RRTUserTurn,
+} from './integration/rrt-model.js';
 
 // Security utilities for prompt injection defense
 export {

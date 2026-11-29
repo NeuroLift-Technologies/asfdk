@@ -52,6 +52,10 @@ const parsed = toi.safeParseToi(myPreferences);
 
 Per-component overrides are available via `FoundationConfig.components`.
 
+## Protected model steps
+
+Phase 4 adds a TypeScript preview for placing RRT AIdvocAIte between a host agent and its model. See the [RRTA model-step integration guide](https://github.com/NeuroLift-Technologies/asfdk/blob/main/docs/rrta-model-protection.md) for consent, SDL routing, persona guidance, and output review.
+
 ## ⚠️ Crisis detection is a prototype — not a safety system
 
 The RRT Advocate layer wraps an **experimental** crisis-*detection* library with
