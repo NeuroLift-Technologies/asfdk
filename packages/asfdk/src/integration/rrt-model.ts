@@ -30,8 +30,8 @@ type CoachDecision =
   | { status: 'silent'; presence: string }
   | { status: 'idle' | 'disabled' | 'cooldown' | 'escalation' | 'response-rejected' | 'awaiting-turn' };
 
-export interface RRTModelCoach {
-  observe(assessment: { crisisLevel: CrisisLevel; primaryIndicators: string[] }): CoachDecision;
+export interface RRTModelCoach<CoachingTurn = undefined> {
+  observe(assessment: { crisisLevel: CrisisLevel; primaryIndicators: string[] }, turn?: CoachingTurn): CoachDecision;
   choose(choice: RRTSupportChoice): CoachDecision;
   disable(): void;
   suspend(): void;
@@ -80,9 +80,9 @@ export interface RRTUserTurn {
   readonly continuity?: ContinuityFacts;
 }
 
-export interface RRTModelSessionOptions {
+export interface RRTModelSessionOptions<CoachingTurn = undefined> {
   /** A dedicated coaching instance for this conversation. */
-  readonly coach: RRTModelCoach;
+  readonly coach: RRTModelCoach<CoachingTurn>;
   readonly observeSdl?: typeof observe;
 }
 
@@ -121,7 +121,9 @@ function readRouting(result: DetectionResult): RRTRouting {
 }
 
 /** Creates a private, in-memory model-call boundary for one conversation. */
-export function createRrtModelSession({ coach, observeSdl = observe }: RRTModelSessionOptions) {
+export function createRrtModelSession<CoachingTurn = undefined>({
+  coach, observeSdl = observe,
+}: RRTModelSessionOptions<CoachingTurn>) {
   let current: RRTPrecheckResult | undefined;
   let generation = 0;
   let modelPending = false;
@@ -169,7 +171,8 @@ export function createRrtModelSession({ coach, observeSdl = observe }: RRTModelS
     }
   }
 
-  async function beginTurn(input: RRTUserTurn): Promise<RRTPrecheckResult> {
+  /** Pass user-authorized coaching feedback as the second argument, separately from SDL input. */
+  async function beginTurn(input: RRTUserTurn, coachingTurn?: CoachingTurn): Promise<RRTPrecheckResult> {
     const turn = ++generation;
     current = undefined;
     if (input.channel !== Channel.USER_INPUT || typeof input.message !== 'string') {
@@ -206,7 +209,7 @@ export function createRrtModelSession({ coach, observeSdl = observe }: RRTModelS
       return coachingResult(routing, coach.observe({
         crisisLevel: LEVELS[routing.tier],
         primaryIndicators: [...result.rrta.signals],
-      }));
+      }, coachingTurn));
     } catch {
       return setCurrent({ status: 'withheld', reason: 'coaching-unavailable' });
     }

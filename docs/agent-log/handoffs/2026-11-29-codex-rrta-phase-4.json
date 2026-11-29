@@ -11,9 +11,10 @@
     "work_completed": [
       "Exported createRrtModelSession and RRTPrecheckResult from the TypeScript SDK.",
       "Integrated published SDL 1.0.0 routing, detection consent, RRTA coaching, Silent Mode, and a separate model proposal review with one bounded revision.",
-      "Verified user-channel filtering, opt-out, routing failures, held candidates, and the paired RRTA source through synthetic scenarios."
+      "Verified user-channel filtering, opt-out, routing failures, held candidates, and the paired RRTA source through synthetic scenarios.",
+      "Addressed RRTA PR #56 feedback by letting hosts pass authorized structured state and feedback to the coach separately from SDL routing."
     ],
-    "work_in_progress": ["Local preview awaiting review."],
+    "work_in_progress": ["Preview under review in ASFDK PR #45."],
     "blockers": ["Production release awaits host integration and independent validation."],
     "decisions_made": [
       {
@@ -33,10 +34,10 @@
       {
         "topic": "Independent nlt-redteam release validation",
         "status": "pending",
-        "issue_url": null
+        "issue_url": "https://github.com/NeuroLift-Technologies/rrt-advocate/issues/57"
       }
     ],
-    "next_agent_notes": "Pair this work with RRTA codex/issue-55-phase-4 at 4674e2f. The smoke test used published SDL plus both local packages with a stub model and reviewer. See the integration guide for all host responsibilities and the RRTA Phase 4 validation note for outstanding release evidence.",
+    "next_agent_notes": "Review with RRTA PR #56. The smoke test used published SDL plus both local packages with a stub model and reviewer. See the integration guide for all host responsibilities and RRTA issue #57 for outstanding release decisions.",
     "files_modified": [
       "docs/active-threads.md",
       "packages/asfdk/README.md",
@@ -54,12 +55,12 @@
     "files_deleted": [],
     "tests_run": [
       "TypeScript SDK npm ci and npm run build",
-      "TypeScript SDK npm test, 69 passing",
+      "TypeScript SDK npm test, 70 passing after the feedback adapter review follow-up",
       "Cross-package smoke with published SDL and the built local RRTA coach",
       "Governance validation, 25 checks passing"
     ],
     "tests_passing": true,
-    "pr_url": null,
+    "pr_url": "https://github.com/NeuroLift-Technologies/asfdk/pull/45",
     "commit_shas": ["09379de"]
   }
 }

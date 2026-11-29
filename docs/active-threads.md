@@ -25,13 +25,13 @@ This file tracks all **current and recently completed** work threads in this rep
 | Field | Value |
 |---|---|
 | **Thread ID** | THREAD-016 |
-| **Status** | Local Phase 4 preview awaiting review |
+| **Status** | Phase 4 preview under review in [PR #45](https://github.com/NeuroLift-Technologies/asfdk/pull/45) |
 | **Started** | 2026-11-29 |
 | **Owner** | Codex |
 | **Branch** | `codex/rrta-phase-4` |
 | **Task** | Route model steps through SDL and apply RRTA persona guidance with consent and independent review. |
 | **Scope** | TypeScript SDK adapter, tests, and host integration guide. |
-| **Blockers** | Host adoption and independent validation before release. |
+| **Blockers** | Host adoption and independent validation before release. See [RRTA escalation #57](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/57). |
 | **Related Issue** | [RRTA #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) |
 
 ### THREAD-015 — Retire the ASFDK archive

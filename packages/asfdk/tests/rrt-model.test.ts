@@ -111,6 +111,20 @@ describe('ASFDK protected model steps with SDL', () => {
     expect(observeSdl.mock.calls[0][0]).not.toHaveProperty('inject');
   });
 
+  it('passes authorized coaching feedback to RRTA without sharing it with SDL', async () => {
+    const observeSdl = vi.fn().mockResolvedValue(elevated);
+    const feedback = { state: 'task-stuck', feedback: 'want-action' } as const;
+    const coach = {
+      ...mockCoach(),
+      observe: vi.fn<RRTModelCoach<typeof feedback>['observe']>().mockReturnValue({ status: 'idle' }),
+    };
+    const session = createRrtModelSession({ coach, observeSdl });
+    await session.beginTurn(turn, feedback);
+    expect(coach.observe).toHaveBeenCalledWith(expect.objectContaining({ primaryIndicators: ['overwhelm'] }), feedback);
+    expect(observeSdl.mock.calls[0][0]).not.toHaveProperty('feedback');
+    expect(observeSdl.mock.calls[0][0]).not.toHaveProperty('state');
+  });
+
   it('clears coaching on opt-out and makes subsequent turns bypass detection', async () => {
     const observeSdl = vi.fn(async () => elevated);
     const coach = mockCoach();

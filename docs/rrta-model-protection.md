@@ -32,7 +32,7 @@ let precheck = await protection.beginTurn({
   message: userTurn.text,
   allowDetection: userTurn.hasApprovedDisclosedProcessing,
   continuity: host.continuityFacts,
-});
+}, userTurn.authorizedCoachingFeedback);
 
 if (precheck.status === 'awaiting-consent') {
   const choice = await host.getSupportChoice(precheck.choices);
@@ -58,6 +58,8 @@ if (precheck.status === 'model-ready') {
 Treat each candidate as a buffered, immutable value. The model callback prepares a proposal. The host carries out tool calls or sends a reply after approval and after its usual OTOI and tool checks. Use a separate review policy to enforce the active constraints and evaluate the actual candidate. It can approve, reject, or request a single revision with a structured focus such as `{ revise: 'preserve-choice' }`. The revision receives the same guidance and the selected focus.
 
 This interface works with visible plans, tool-call proposals, and replies. The host can call it at each point in a model-driven loop. Persona guidance is written for the model and a user-facing reply remains a single response. The interface requires neither access to private chain of thought nor a specific model provider.
+
+The optional second argument to `beginTurn` carries structured user state and feedback to the RRTA coach. Use values the user has authorized, such as a preference for presence or a request for action. ASFDK sends the feedback only to the coach. SDL continues to receive the eligible user turn and continuity facts.
 
 ## Processing and release
 
