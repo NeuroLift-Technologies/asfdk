@@ -1,6 +1,6 @@
 # Active Threads — NeuroLift-Technologies/asfdk
 > OTOI §4.1 Step 4 · Read before starting any work to avoid conflicts
-> Last updated: 2026-11-22
+> Last updated: 2026-11-29
 
 ---
 
@@ -19,6 +19,20 @@ This file tracks all **current and recently completed** work threads in this rep
 ---
 
 ## Active Threads
+
+### THREAD-016 — RRTA and SDL at the TypeScript model boundary
+
+| Field | Value |
+|---|---|
+| **Thread ID** | THREAD-016 |
+| **Status** | Local Phase 4 preview awaiting review |
+| **Started** | 2026-11-29 |
+| **Owner** | Codex |
+| **Branch** | `codex/rrta-phase-4` |
+| **Task** | Route model steps through SDL and apply RRTA persona guidance with consent and independent review. |
+| **Scope** | TypeScript SDK adapter, tests, and host integration guide. |
+| **Blockers** | Host adoption and independent validation before release. |
+| **Related Issue** | [RRTA #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) |
 
 ### THREAD-015 — Retire the ASFDK archive
 | Field | Value |
