@@ -12,10 +12,14 @@
       "Exported createRrtModelSession and RRTPrecheckResult from the TypeScript SDK.",
       "Integrated published SDL 1.0.0 routing, detection consent, RRTA coaching, Silent Mode, and a separate model proposal review with one bounded revision.",
       "Verified user-channel filtering, opt-out, routing failures, held candidates, and the paired RRTA source through synthetic scenarios.",
-      "Addressed RRTA PR #56 feedback by letting hosts pass authorized structured state and feedback to the coach separately from SDL routing."
+      "Addressed RRTA PR #56 feedback by letting hosts pass authorized structured state and feedback to the coach separately from SDL routing.",
+      "Addressed ASFDK PR #45 review by preserving blocking routes and opt-out when coach lifecycle hooks throw, distinguishing an unavailable reviewer, and documenting the Phase 4 source requirement."
     ],
     "work_in_progress": ["Preview under review in ASFDK PR #45."],
-    "blockers": ["Production release awaits host integration and independent validation."],
+    "blockers": [
+      "GitHub Actions cannot start while the account billing lock is in effect. The required CI jobs must pass before merge.",
+      "Package publication and production deployment require host integration, independent validation, and owner clearance."
+    ],
     "decisions_made": [
       {
         "decision": "Use published SDL 1.0.0 by default and accept a host-supplied RRTA coach.",
@@ -37,7 +41,7 @@
         "issue_url": "https://github.com/NeuroLift-Technologies/rrt-advocate/issues/57"
       }
     ],
-    "next_agent_notes": "Review with RRTA PR #56. The smoke test used published SDL plus both local packages with a stub model and reviewer. See the integration guide for all host responsibilities and RRTA issue #57 for outstanding release decisions.",
+    "next_agent_notes": "Review with RRTA PR #56. The smoke test used published SDL plus both local packages with a stub model and reviewer. The original registration and active-thread entry were filed during implementation, which missed the session-start requirement. See the integration guide and RRTA issue #57 for release decisions.",
     "files_modified": [
       "docs/active-threads.md",
       "packages/asfdk/README.md",
@@ -55,12 +59,12 @@
     "files_deleted": [],
     "tests_run": [
       "TypeScript SDK npm ci and npm run build",
-      "TypeScript SDK npm test, 70 passing after the feedback adapter review follow-up",
+      "TypeScript SDK Vitest suite, 75 passing after the ASFDK PR #45 lifecycle review follow-up",
       "Cross-package smoke with published SDL and the built local RRTA coach",
       "Governance validation, 25 checks passing"
     ],
     "tests_passing": true,
     "pr_url": "https://github.com/NeuroLift-Technologies/asfdk/pull/45",
-    "commit_shas": ["09379de"]
+    "commit_shas": ["09379de", "96f3abc", "9bcf467", "9b98b67"]
   }
 }
