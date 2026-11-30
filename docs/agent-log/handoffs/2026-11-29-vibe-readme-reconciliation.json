@@ -14,7 +14,8 @@
       "Verified all referenced GitHub repositories exist in the NeuroLift-Technologies org (solidarity-framework, nlt-toi, nlt-otoi, rrt-advocate, sleepwalker, nlt-sdl, asfdk-harness, nlt-redteam, and all seven language-port repos incl. asfdk-kotlin and asfdk-java)",
       "Rewrote README.md per handoff NLT-HND-2026-001-ASFDK-README: corrected ASFDK identity (integration/deployment layer, not enforcement authority), four pillars, TOI/OTOI Framework integration section replacing the 'pre-flight tool' framing, ASFDK-Dev/ASFDK-Deploy pathways with quickstart links, three levels of integration, supporting components incl. SDL, RRTA and Sleepwalker product identity, related framework repositories, language ports table, preserved install/quickstart/FoundationMode/rollout/safety-disclosure/license/acknowledgments content",
       "Updated docs/active-threads.md with THREAD-017 and filed agent registration",
-      "Ran governance validation script (see tests_run)"
+      "Ran governance validation script (see tests_run)",
+      "Addressed JDUB1216 review on PR #46: SDL row now describes the pre-model detection/routing contract (DetectionResult: recommendedMode, responseConstraints, suggestedPersona, escalateToHuman, continuity events) per NLT-SPEC-SDL-1.0.0 verified in nlt-sdl; UNIFIED mode row no longer implies production readiness; quickstart references qualified as integration points, not complete OTOI/Harness enforcement; Three Levels section links to canonical Solidarity Framework governance layers"
     ],
     "work_in_progress": [
       "Draft PR opened for human review; awaiting Joshua W. Dorsey, Sr. review and merge approval"
@@ -33,6 +34,11 @@
         "decision": "Preserved the 988 safety disclosure and prototype labeling for RRT AIdvocAIte; expanded product identity without removing safety limitations",
         "rationale": "Handoff requires preserving accurate safety disclosures",
         "made_by": "Vibe (per handoff constraints)"
+      },
+      {
+        "decision": "Kept quickstart files unchanged; added a qualification note in the README instead, per reviewer instruction that quickstart reconciliation is a separate owner-directed task",
+        "rationale": "Review explicitly scoped PR #46 to README edits; expanding to docs/dev and docs/deploy would exceed the authorized scope",
+        "made_by": "Vibe (per JDUB1216 review)"
       }
     ],
     "decisions_pending": [

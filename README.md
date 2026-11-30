@@ -96,6 +96,8 @@ Designed for existing AI agents, agent wrappers, platforms and runtimes. ASFDK-D
 
 Reference: [ASFDK-Deploy Quickstart](https://github.com/NeuroLift-Technologies/asfdk/blob/main/docs/deploy/quickstart.md)
 
+> **Note on the quickstarts:** These guides show ASFDK integration points and configuration — they do **not** by themselves demonstrate complete OTOI/Harness runtime enforcement or production-safe execution. Installing ASFDK and selecting a mode is not, on its own, a production enforcement guarantee.
+
 | Characteristic | ASFDK-Dev | ASFDK-Deploy |
 |---|---|---|
 | Target | New agents | Existing agents |
@@ -111,7 +113,7 @@ Both paths use the same governance architecture. They are integration pathways, 
 
 ## Three Levels of Integration
 
-ASFDK integration is organized in three levels. These are distinct from the governance layers of the broader Solidarity Framework.
+ASFDK integration is organized in three levels. These are distinct from the [governance layers of the broader Solidarity Framework](https://github.com/NeuroLift-Technologies/solidarity-framework).
 
 | Level | Integration component | Responsibility |
 |---|---|---|
@@ -145,7 +147,7 @@ This is a conceptual responsibility model, not a universal runtime call graph. N
 
 | Component | Responsibility |
 |---|---|
-| **State Detection Layer (SDL)** | User-state detection, observations and alerts. SDL is a supporting layer, not a fifth pillar: it does not establish consent, task authority, retention eligibility or final protective interventions. Reference: [nlt-sdl](https://github.com/NeuroLift-Technologies/nlt-sdl) |
+| **State Detection Layer (SDL)** | Supporting **pre-model detection and routing layer**, not a fifth pillar. SDL wraps the canonical RRTA and Sleepwalker detectors behind a single detection contract (`NLT-SPEC-SDL-1.0.0`) so a host can route a turn before the model call. Its `DetectionResult` emits routing signals — `recommendedMode`, `responseConstraints`, continuity events, optional `suggestedPersona`, and the `escalateToHuman` flag — but SDL only recommends and constrains: it does not establish consent, task authority, retention eligibility or final protective interventions, and it does not perform the intervention. Reference: [nlt-sdl](https://github.com/NeuroLift-Technologies/nlt-sdl) |
 | **ASFDK** | Integration and deployment of approved pillar interfaces |
 | **ASFDK Harness** | Runtime governance enforcement at supported boundaries. Reference: [asfdk-harness](https://github.com/NeuroLift-Technologies/asfdk-harness) |
 | **Governance MCP Worker / Server** | Governed access and enforcement at supported server-side boundaries |
@@ -255,7 +257,7 @@ asyncio.run(main())
 
 | Mode | TOI/OTOI | Sleepwalker | RRT AIdvocAIte | Use for |
 |---|---|---|---|---|
-| `UNIFIED` | ✅ | ✅ | ✅ | Production deployments wanting the full layer |
+| `UNIFIED` | ✅ | ✅ | ✅ | Full-component integration and validation in development or controlled environments; production use requires independent validation and owner authorization |
 | `CRISIS_ONLY` | — | — | ✅ | Adding crisis detection to an existing agent without the full layer |
 | `CONTINUITY_ONLY` | — | ✅ | — | Adding session continuity to an existing agent |
 | `FRAMEWORK_ONLY` | ✅ | — | — | Adding interaction governance without crisis or continuity layers |
