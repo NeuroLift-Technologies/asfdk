@@ -48,6 +48,21 @@ This file tracks all **current and recently completed** work threads in this rep
 | **Related PR** | [#43](https://github.com/NeuroLift-Technologies/asfdk/pull/43) |
 | **Notes** | Next action: review the archive retirement PR. |
 
+### THREAD-017 — ASFDK README architectural reconciliation (NLT-HND-2026-001-ASFDK-README)
+
+| Field | Value |
+|---|---|
+| **Thread ID** | THREAD-017 |
+| **Status** | 🟡 In Progress — review feedback addressed; awaiting re-review |
+| **Started** | 2026-11-29 |
+| **Owner** | Vibe (Mistral Vibe) |
+| **Branch** | `vibe/readme-architectural-reconciliation-a0c536` |
+| **Task** | Reconcile the root README with the owner-established Solidarity Framework architecture per handoff NLT-HND-2026-001-ASFDK-README (from ChatGPT, chain 1 of 2): correct ASFDK identity, restore ASFDK-Dev/ASFDK-Deploy pathways, document the four pillars, TOI/OTOI framework integration, three integration levels, SDL/supporting components, RRTA and Sleepwalker product identity, related repos and language ports. Documentation-only scope — no source, manifest, export or dependency changes. |
+| **Scope** | `README.md`, `docs/active-threads.md`, `docs/agent-log/registrations/`, `docs/agent-log/handoffs/` |
+| **Blockers** | Human review and merge approval required (Joshua W. Dorsey, Sr.). Known discrepancies reported in the PR description (e.g. package manifests describe ASFDK as "Development Kit" while the owner-confirmed expansion is "Deployment Kit"; manifests intentionally left unchanged). |
+| **Related PR** | [#46](https://github.com/NeuroLift-Technologies/asfdk/pull/46) |
+| **Notes** | Handoff record: `docs/agent-log/handoffs/2026-11-29-vibe-readme-reconciliation.json`. Source-code remediation (dependency/re-export questions) escalated as separate proposed tasks — not authorized under this handoff. 2026-11-29: addressed JDUB1216 review on #46 (SDL routing contract per NLT-SPEC-SDL-1.0.0, UNIFIED production-readiness wording, quickstart qualification, governance-layer link); quickstart reconciliation itself left as a separate owner-directed task. |
+
 ---
 
 ## Completed Threads

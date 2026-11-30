@@ -1,0 +1,24 @@
+{
+  "agent_registration": {
+    "agent_name": "Vibe",
+    "platform": "Mistral Vibe",
+    "version": "mistral-large-4-0",
+    "session_id": "vibe-readme-reconciliation-a0c536",
+    "entry_date": "2026-11-29",
+    "entry_point": "Handoff NLT-HND-2026-001-ASFDK-README (ChatGPT -> Vibe, chain position 1 of 2)",
+    "acknowledged_otoi": true,
+    "otoi_version": "ORG-DEV-OTOI-1.0.3",
+    "working_repo": "NeuroLift-Technologies/asfdk",
+    "working_branch": "vibe/readme-architectural-reconciliation-a0c536",
+    "capabilities_self_reported": [
+      "Repository inspection and evidence gathering",
+      "Markdown documentation authoring and reconciliation",
+      "GitHub PR preparation via gh CLI"
+    ],
+    "known_limitations": [
+      "Documentation-only scope under this handoff; no source-code, dependency, export or manifest changes authorized",
+      "No merge authority; human review by Joshua W. Dorsey, Sr. required"
+    ],
+    "preferred_handoff_format": "Structured JSON handoff record per OTOI Section 5 plus narrative PR description"
+  }
+}

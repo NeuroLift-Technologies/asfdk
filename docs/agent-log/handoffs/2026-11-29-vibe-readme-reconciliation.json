@@ -1,0 +1,87 @@
+{
+  "handoff_record": {
+    "session_id": "vibe-readme-reconciliation-a0c536",
+    "agent_name": "Vibe",
+    "platform": "Mistral Vibe",
+    "date": "2026-11-29",
+    "otoi_version": "ORG-DEV-OTOI-1.0.3",
+    "repo": "NeuroLift-Technologies/asfdk",
+    "branch": "vibe/readme-architectural-reconciliation-a0c536",
+    "active_thread_id": "THREAD-017",
+    "work_completed": [
+      "Read NLT-DEV-OTOI.md, AGENTS.md, CLAUDE.md, docs/active-threads.md, REVIEW.md and the PR template before editing",
+      "Verified implementation evidence: packages/asfdk/package.json (v0.2.4, direct deps on toi/otoi/rrt-advocate/sdl/sleepwalker-protocol), packages/asfdk/src/index.ts (namespace re-exports of all four pillars), pyproject.toml (asfdk 0.3.1, deps nlt-toi/nlt-otoi/rrt-advocate/sleepwalker-protocol), src/asfdk/__init__.py (namespace re-exports), FoundationMode enum values, docs/dev/quickstart.md and docs/deploy/quickstart.md existence",
+      "Verified all referenced GitHub repositories exist in the NeuroLift-Technologies org (solidarity-framework, nlt-toi, nlt-otoi, rrt-advocate, sleepwalker, nlt-sdl, asfdk-harness, nlt-redteam, and all seven language-port repos incl. asfdk-kotlin and asfdk-java)",
+      "Rewrote README.md per handoff NLT-HND-2026-001-ASFDK-README: corrected ASFDK identity (integration/deployment layer, not enforcement authority), four pillars, TOI/OTOI Framework integration section replacing the 'pre-flight tool' framing, ASFDK-Dev/ASFDK-Deploy pathways with quickstart links, three levels of integration, supporting components incl. SDL, RRTA and Sleepwalker product identity, related framework repositories, language ports table, preserved install/quickstart/FoundationMode/rollout/safety-disclosure/license/acknowledgments content",
+      "Updated docs/active-threads.md with THREAD-017 and filed agent registration",
+      "Ran governance validation script (see tests_run)",
+      "Addressed JDUB1216 review on PR #46: SDL row now describes the pre-model detection/routing contract (DetectionResult: recommendedMode, responseConstraints, suggestedPersona, escalateToHuman, continuity events) per NLT-SPEC-SDL-1.0.0 verified in nlt-sdl; UNIFIED mode row no longer implies production readiness; quickstart references qualified as integration points, not complete OTOI/Harness enforcement; Three Levels section links to canonical Solidarity Framework governance layers"
+    ],
+    "work_in_progress": [
+      "Draft PR opened for human review; awaiting Joshua W. Dorsey, Sr. review and merge approval"
+    ],
+    "blockers": [
+      "Human review and merge approval required; agent has no merge authority",
+      "GitHub Actions billing lock noted on THREAD-016 may affect CI verification"
+    ],
+    "decisions_made": [
+      {
+        "decision": "Kept package manifests, source code, dependencies and public exports unchanged; documented the direct pillar dependencies and namespace re-exports factually in the README instead of concealing them",
+        "rationale": "Handoff scope is documentation-only; dependency/re-export remediation is a separate implementation question requiring human authorization",
+        "made_by": "Vibe (per handoff constraints)"
+      },
+      {
+        "decision": "Preserved the 988 safety disclosure and prototype labeling for RRT AIdvocAIte; expanded product identity without removing safety limitations",
+        "rationale": "Handoff requires preserving accurate safety disclosures",
+        "made_by": "Vibe (per handoff constraints)"
+      },
+      {
+        "decision": "Kept quickstart files unchanged; added a qualification note in the README instead, per reviewer instruction that quickstart reconciliation is a separate owner-directed task",
+        "rationale": "Review explicitly scoped PR #46 to README edits; expanding to docs/dev and docs/deploy would exceed the authorized scope",
+        "made_by": "Vibe (per JDUB1216 review)"
+      }
+    ],
+    "decisions_pending": [
+      {
+        "decision": "Whether package manifests' 'Development Kit' description should be aligned to the owner-confirmed 'Deployment Kit' expansion",
+        "owner": "Joshua W. Dorsey, Sr.",
+        "urgency": "MEDIUM"
+      },
+      {
+        "decision": "Whether the direct pillar dependencies and namespace re-exports in packages/asfdk and pyproject.toml require architectural remediation",
+        "owner": "Joshua W. Dorsey, Sr.",
+        "urgency": "MEDIUM"
+      },
+      {
+        "decision": "Merge approval of the README reconciliation PR",
+        "owner": "Joshua W. Dorsey, Sr.",
+        "urgency": "HIGH"
+      }
+    ],
+    "escalations": [
+      {
+        "topic": "Manifest naming discrepancy ('Development Kit' in packages/asfdk/package.json and pyproject.toml vs owner-confirmed 'Deployment Kit') and unresolved dependency/re-export ownership question — reported in PR description as separately authorized remediation tasks",
+        "status": "pending",
+        "issue_url": null
+      }
+    ],
+    "next_agent_notes": "Review the PR diff against handoff NLT-HND-2026-001-ASFDK-README section 4. No source-code changes were made or authorized. If quickstart or cross-repo documentation changes are wanted, open separate tasks. Do not modify NLT-DEV-OTOI.md, ADR-001, or other repositories.",
+    "files_modified": [
+      "README.md",
+      "docs/active-threads.md"
+    ],
+    "files_created": [
+      "docs/agent-log/registrations/2026-11-29-vibe-readme-reconciliation.json",
+      "docs/agent-log/handoffs/2026-11-29-vibe-readme-reconciliation.json"
+    ],
+    "files_deleted": [],
+    "tests_run": [
+      "bash .nltotoi/scripts/validate-governance.sh",
+      "Link verification: all 16 external repo URLs checked against the NeuroLift-Technologies org via gh api; internal links (LICENSE, docs/dev/quickstart.md, docs/deploy/quickstart.md) verified present",
+      "Example verification: quickstart imports cross-checked against packages/asfdk/src/index.ts and src/asfdk/__init__.py exports (createFoundation/create_foundation, FoundationMode, InteractionType, toi namespace with safeParseToi/safe_parse_toi)"
+    ],
+    "tests_passing": true,
+    "pr_url": "https://github.com/NeuroLift-Technologies/asfdk/pull/46",
+    "commit_shas": []
+  }
+}
